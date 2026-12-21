@@ -427,6 +427,12 @@ footer h3::after{content:"";position:absolute;left:0;bottom:0;width:30px;height:
   .footer-actions .btn{font-size:14px;padding:12px 8px}
   .footer-bottom{flex-direction:column;justify-content:center;text-align:center;gap:6px;padding-top:20px;font-size:13.5px;line-height:1.55}
 }
+/* === Enquiry form: empty fields, form only, centered === */
+#project-form{scroll-margin-top:96px}
+.field input::placeholder,.field textarea::placeholder{color:#93a3b5;opacity:1}
+.contact .sec-head{margin-inline:auto;text-align:center}
+.contact-grid{display:block}
+.contact-grid .form-card{width:100%;max-width:760px;margin-inline:auto}
 </style>
 </head>
 <body>
@@ -451,7 +457,7 @@ footer h3::after{content:"";position:absolute;left:0;bottom:0;width:30px;height:
       <a href="#blog">Blog</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
-      <a class="btn btn-black header-cta" href="#contact">Start a Project</a>
+      <a class="btn btn-black header-cta" href="#project-form">Start a Project</a>
     </nav>
   </div>
 </header>
@@ -466,7 +472,7 @@ footer h3::after{content:"";position:absolute;left:0;bottom:0;width:30px;height:
           <h1>Building High-Performance Websites &amp; <span class="accent">Resilient IT Infrastructure</span></h1>
           <p class="hero-sub">VectorDev Solutions designs and builds professional websites for businesses, schools, hotels and organisations — fast, mobile-friendly and easy for your customers to trust.</p>
           <div class="hero-actions">
-            <a class="btn btn-black" href="#contact">Start a Project</a>
+            <a class="btn btn-black" href="#project-form">Start a Project</a>
             <a class="btn btn-outline" href="#portfolio">View Our Work</a>
           </div>
         </div>
@@ -685,7 +691,7 @@ footer h3::after{content:"";position:absolute;left:0;bottom:0;width:30px;height:
         <span class="eyebrow">Why VectorDev</span><h2>Why choose <span class="accent">VectorDev Solutions</span></h2>
         <p>Your website is often the first thing a customer checks. We build it like it matters — because it does.</p>
         <div class="hero-actions">
-          <a class="btn btn-black" href="#contact">Start a Project</a>
+          <a class="btn btn-black" href="#project-form">Start a Project</a>
         </div>
       </div>
       <div class="why-list">
@@ -855,43 +861,31 @@ footer h3::after{content:"";position:absolute;left:0;bottom:0;width:30px;height:
     <div class="wrap">
       <div class="sec-head reveal">
         <h2>Start a <span style="color:#f26522">project</span></h2>
-        <p>Tell us what you want to build. Send the form and it opens WhatsApp with your message ready — or contact us directly below.</p>
+        <p>Tell us what you want to build. Fill in the form below and send — it opens WhatsApp with your message ready.</p>
       </div>
       <div class="contact-grid">
-        <div>
-          <div class="contact-rows">
-            <div class="contact-row">
-              <div><small>WhatsApp / Phone</small><strong>08137153961</strong></div>
-              <a class="link" href="https://wa.me/2348137153961" target="_blank" rel="noopener">Chat on WhatsApp →</a>
-            </div>
-            <div class="contact-row">
-              <div><small>Email</small><strong>daheeruabdull@gmail.com</strong></div>
-              <a class="link" href="mailto:daheeruabdull@gmail.com">Send email →</a>
-            </div>
-            <div class="contact-row">
-              <div><small>Facebook</small><strong>daheeru abdull</strong></div>
-            </div>
-            <div class="contact-row">
-              <div><small>Location</small><strong>Abuja, Nigeria</strong></div>
-            </div>
-          </div>
-          <p class="contact-note">Business, school, hotel or organisation — if you need a professional website or IT support, send us a message and we will reply with the next steps.</p>
-          <div class="hero-actions">
-            <a class="btn btn-wa" href="https://wa.me/2348137153961?text=Hello%20VectorDev%20Solutions%2C%20I%20need%20a%20website%20for%20my%20business." target="_blank" rel="noopener">Message us on WhatsApp</a>
-          </div>
-        </div>
-        <form class="form-card reveal" id="enquiryForm" novalidate>
+        <form class="form-card reveal" id="project-form" novalidate autocomplete="off">
           <h3>Project enquiry</h3>
           <p>Fill this in and send — it opens WhatsApp with your details ready to go.</p>
           <div class="form-error" id="formError" role="alert"></div>
           <div class="form-row">
             <div class="field">
               <label for="fName">Your name *</label>
-              <input id="fName" name="name" type="text" autocomplete="name" placeholder="e.g. Amina Bello">
+              <input id="fName" name="visitor_name" type="text" value="" autocomplete="off" placeholder="Your full name">
+            </div>
+            <div class="field">
+              <label for="fPhone">Your phone / WhatsApp number *</label>
+              <input id="fPhone" name="visitor_phone" type="tel" value="" autocomplete="off" inputmode="tel" placeholder="Your phone / WhatsApp number">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="fEmail">Your email</label>
+              <input id="fEmail" name="visitor_email" type="email" value="" autocomplete="off" inputmode="email" placeholder="Your email">
             </div>
             <div class="field">
               <label for="fOrg">Business / organisation</label>
-              <input id="fOrg" name="org" type="text" autocomplete="organization" placeholder="e.g. Bello Fabrics Ltd">
+              <input id="fOrg" name="visitor_org" type="text" value="" autocomplete="off" placeholder="Your business or organisation">
             </div>
           </div>
           <div class="field">
@@ -910,10 +904,10 @@ footer h3::after{content:"";position:absolute;left:0;bottom:0;width:30px;height:
           </div>
           <div class="field">
             <label for="fDetails">Tell us about your project *</label>
-            <textarea id="fDetails" name="details" placeholder="e.g. I need a website for my hotel in Abuja with rooms, photos and a booking enquiry form."></textarea>
+            <textarea id="fDetails" name="details" autocomplete="off" placeholder="Tell us about your project"></textarea>
           </div>
           <button class="btn btn-black" type="submit">Send via WhatsApp</button>
-          <p class="form-hint">Opens WhatsApp to 08137153961 with your message prefilled. Nothing is sent until you press send in WhatsApp.</p>
+          <p class="form-hint">Opens WhatsApp with your message ready. Nothing is sent until you press send in WhatsApp.</p>
         </form>
       </div>
     </div>
@@ -951,7 +945,7 @@ footer h3::after{content:"";position:absolute;left:0;bottom:0;width:30px;height:
           <li><a href="#services">WordPress Websites</a></li>
           <li><a href="#services">IT Support &amp; Infrastructure</a></li>
           <li><a href="#pricing">Pricing Packages</a></li>
-          <li><a href="#contact">Start a Project</a></li>
+          <li><a href="#project-form">Start a Project</a></li>
         </ul>
       </nav>
       <div class="footer-col footer-contact-col">
@@ -994,16 +988,31 @@ footer h3::after{content:"";position:absolute;left:0;bottom:0;width:30px;height:
   }else{els.forEach(function(el){el.classList.add('in');});}
   document.getElementById('year').textContent=new Date().getFullYear();
 
-  var form=document.getElementById('enquiryForm');
+  var form=document.getElementById('project-form');
+  var formDirty=false;
+  form.addEventListener('input',function(){formDirty=true;});
+  function clearEnquiryForm(){
+    if(formDirty)return;
+    form.reset();
+    form.querySelectorAll('input,textarea').forEach(function(el){el.value='';});
+    form.querySelectorAll('select').forEach(function(el){el.selectedIndex=0;});
+  }
+  clearEnquiryForm();
+  window.addEventListener('pageshow',clearEnquiryForm);
+  setTimeout(clearEnquiryForm,350);
   var err=document.getElementById('formError');
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var name=document.getElementById('fName').value.trim();
+    var phone=document.getElementById('fPhone').value.trim();
+    var email=document.getElementById('fEmail').value.trim();
     var org=document.getElementById('fOrg').value.trim();
     var service=document.getElementById('fService').value;
     var details=document.getElementById('fDetails').value.trim();
     var missing=[];
     if(!name)missing.push('your name');
+    if(!phone)missing.push('your phone / WhatsApp number');
+    if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))missing.push('a valid email address');
     if(!service)missing.push('the service you need');
     if(!details)missing.push('a few details about your project');
     if(missing.length){
@@ -1018,6 +1027,8 @@ footer h3::after{content:"";position:absolute;left:0;bottom:0;width:30px;height:
       '',
       'Name: '+name
     ];
+    lines.push('Phone / WhatsApp: '+phone);
+    if(email)lines.push('Email: '+email);
     if(org)lines.push('Business / organisation: '+org);
     lines.push('Service needed: '+service);
     lines.push('Project details: '+details);
