@@ -364,6 +364,22 @@ nav.main a{padding:10px 10px;font-size:14.5px}
   .feedback-panel .btn{flex:1 1 100%}
   .eduflow-visual{min-height:0;padding:22px 16px}
 }
+
+/* === Moving stat strip under hero === */
+.stat-marquee{background:var(--navy);color:#fff;overflow:hidden;padding:17px 0;border-top:3px solid var(--orange)}
+.stat-track{display:flex;width:max-content;max-width:none;animation:stat-scroll 56s linear infinite;will-change:transform}
+.stat-marquee:hover .stat-track,.stat-marquee:focus-within .stat-track{animation-play-state:paused}
+.stat-group{display:flex;align-items:center;flex-shrink:0;margin:0;padding:0;list-style:none}
+.stat-group li{display:flex;align-items:center;gap:clamp(22px,3.5vw,44px);padding-right:clamp(22px,3.5vw,44px);font-family:"Archivo",system-ui,sans-serif;font-weight:700;font-size:clamp(14px,1.6vw,16.5px);letter-spacing:.01em;white-space:nowrap;color:#fff}
+.stat-group li::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);flex-shrink:0}
+.stat-group li:nth-child(even){color:#ffb38a}
+@keyframes stat-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .stat-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}
+  .stat-group{flex-wrap:wrap;justify-content:center;row-gap:8px}
+  .stat-group[aria-hidden="true"]{display:none}
+  .stat-group li{white-space:normal;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -434,6 +450,40 @@ nav.main a{padding:10px 10px;font-size:14.5px}
       </div>
     </div>
   </section>
+
+  <!-- Moving stat strip -->
+  <div class="stat-marquee" aria-label="Abuja based, serving Nigeria. WordPress and custom websites. Live portfolio you can visit. Web design and development. IT support and infrastructure.">
+    <div class="stat-track">
+      <ul class="stat-group">
+        <li>Abuja based, serving Nigeria</li>
+        <li>WordPress &amp; custom websites</li>
+        <li>Live portfolio you can visit</li>
+        <li>Web Design &amp; Development</li>
+        <li>IT Support &amp; Infrastructure</li>
+      </ul>
+      <ul class="stat-group" aria-hidden="true">
+        <li>Abuja based, serving Nigeria</li>
+        <li>WordPress &amp; custom websites</li>
+        <li>Live portfolio you can visit</li>
+        <li>Web Design &amp; Development</li>
+        <li>IT Support &amp; Infrastructure</li>
+      </ul>
+      <ul class="stat-group" aria-hidden="true">
+        <li>Abuja based, serving Nigeria</li>
+        <li>WordPress &amp; custom websites</li>
+        <li>Live portfolio you can visit</li>
+        <li>Web Design &amp; Development</li>
+        <li>IT Support &amp; Infrastructure</li>
+      </ul>
+      <ul class="stat-group" aria-hidden="true">
+        <li>Abuja based, serving Nigeria</li>
+        <li>WordPress &amp; custom websites</li>
+        <li>Live portfolio you can visit</li>
+        <li>Web Design &amp; Development</li>
+        <li>IT Support &amp; Infrastructure</li>
+      </ul>
+    </div>
+  </div>
 
   <!-- Services -->
   <section class="section" id="services">
