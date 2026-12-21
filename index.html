@@ -380,7 +380,7 @@ nav.main a{padding:10px 10px;font-size:14.5px}
 
 /* === Footer: aligned, professional at every width === */
 footer{background:var(--navy);color:#c3d2e4;padding:60px 0 30px;border-top:3px solid var(--orange)}
-.footer-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,.8fr) minmax(0,.95fr) minmax(0,1.25fr);gap:clamp(28px,4vw,48px);padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.14);align-items:start}
+.footer-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,48px);padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.14);align-items:start}
 .footer-brand .logo{padding:0}
 .footer-brand .logo-mark{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
 .footer-brand .logo-text strong{color:#fff}
@@ -392,26 +392,11 @@ footer h3::after{content:"";position:absolute;left:0;bottom:0;width:30px;height:
 .footer-links a{color:#c3d2e4;font-size:15px;padding:7px 0 7px 18px;min-height:38px;position:relative;width:100%}
 .footer-links a::before{content:"›";position:absolute;left:0;top:50%;transform:translateY(-54%);color:var(--orange);font-weight:800;font-size:17px;line-height:1}
 .footer-links a:hover{color:#fff}
-.footer-contact{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.footer-contact li{min-width:0}
-.footer-contact a{display:flex;align-items:center;gap:13px;text-decoration:none;color:#c3d2e4;min-height:44px}
-.footer-contact a:hover{color:#fff}
-.footer-contact .f-icon{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;flex-shrink:0}
-.footer-contact .f-icon svg{width:19px;height:19px;stroke:#ffb38a;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.footer-contact small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8fa8c4;line-height:1.35}
-.footer-contact strong{display:block;color:#fff;font-size:15px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
-.footer-actions{display:grid;gap:10px;margin-top:20px}
-.footer-actions .btn{width:100%;padding:12px 14px;font-size:14.5px;min-height:48px}
-.footer-actions .btn-email{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
-.footer-actions .btn-email:hover{background:#fff;color:var(--navy);border-color:#fff}
 .footer-bottom{color:#8fa8c4;padding-top:24px;align-items:center}
 .footer-bottom span:first-child{color:#c3d2e4;font-weight:600}
 @media (max-width:980px){
   .footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 28px}
   .footer-brand{grid-column:1 / -1}
-  .footer-contact-col{grid-column:1 / -1}
-  .footer-contact{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 28px}
-  .footer-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 }
 @media (max-width:640px){
   footer{padding:44px 0 26px}
@@ -420,11 +405,6 @@ footer h3::after{content:"";position:absolute;left:0;bottom:0;width:30px;height:
   .footer-brand .logo-text span{display:block}
   footer h3{margin-top:0}
   .footer-links a{font-size:14.5px;padding:6px 0 6px 16px;min-height:36px}
-  .footer-contact{grid-template-columns:minmax(0,1fr);gap:6px}
-  .footer-contact a{gap:12px;padding:5px 0}
-  .footer-contact .f-icon{width:38px;height:38px}
-  .footer-actions{margin-top:16px}
-  .footer-actions .btn{font-size:14px;padding:12px 8px}
   .footer-bottom{flex-direction:column;justify-content:center;text-align:center;gap:6px;padding-top:20px;font-size:13.5px;line-height:1.55}
 }
 /* === Enquiry form: empty fields, form only, centered === */
@@ -433,9 +413,70 @@ footer h3::after{content:"";position:absolute;left:0;bottom:0;width:30px;height:
 .contact .sec-head{margin-inline:auto;text-align:center}
 .contact-grid{display:block}
 .contact-grid .form-card{width:100%;max-width:760px;margin-inline:auto}
+
+/* === Preloader === */
+html.preloading,html.preloading body{overflow:hidden}
+.preloader{position:fixed;inset:0;z-index:9999;background:linear-gradient(180deg,#fff,var(--soft));display:grid;place-items:center;padding:24px;cursor:pointer;border-top:4px solid var(--orange);animation:preloader-auto-hide .4s ease 1.1s forwards}
+.preloader.done{animation:none;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s ease}
+@keyframes preloader-auto-hide{to{opacity:0;visibility:hidden;pointer-events:none}}
+.preloader-in{display:flex;flex-direction:column;align-items:center;text-align:center}
+.preloader-logo-wrap{position:relative;width:116px;height:116px;display:grid;place-items:center;margin-bottom:26px}
+.preloader-ring{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(10,31,60,.12);border-top-color:var(--orange);border-right-color:var(--navy);animation:preloader-spin .85s linear infinite}
+@keyframes preloader-spin{to{transform:rotate(360deg)}}
+.preloader-logo{width:88px;height:88px;border-radius:50%;background:var(--navy);display:grid;place-items:center;box-shadow:0 16px 36px rgba(10,31,60,.22)}
+.preloader-logo svg{width:52px;height:52px}
+.preloader-name{font-family:"Archivo",system-ui,sans-serif;font-weight:800;font-size:clamp(21px,5vw,27px);letter-spacing:.08em;color:var(--navy);line-height:1.2}
+.preloader-name span{color:var(--orange)}
+.preloader-tag{margin-top:8px;font-size:14.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.preloader-bar{margin-top:26px;width:min(200px,60vw);height:4px;border-radius:999px;background:var(--line);overflow:hidden}
+.preloader-bar span{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,var(--navy),var(--orange));transform-origin:left center;animation:preloader-progress .95s ease forwards}
+@keyframes preloader-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){
+  .preloader{animation-delay:.2s}
+  .preloader-ring{animation:none;border-top-color:var(--orange)}
+  .preloader-bar span{animation:none;transform:none}
+}
 </style>
 </head>
 <body>
+
+<!-- Preloader: fades out in about a second; tap or click to skip. The CSS
+     animation hides it even without JavaScript, so it never blocks the site. -->
+<div class="preloader" id="preloader" role="status" aria-label="Loading VectorDev Solutions">
+  <div class="preloader-in">
+    <div class="preloader-logo-wrap" aria-hidden="true">
+      <span class="preloader-ring"></span>
+      <span class="preloader-logo">
+        <svg viewBox="0 0 64 64"><path d="M10 12l16 40h7L49 12H39L29.5 37 20 12z" fill="#fff"/><circle cx="53" cy="52" r="5" fill="#f26522"/></svg>
+      </span>
+    </div>
+    <p class="preloader-name">VECTOR<span>DEV</span> SOLUTIONS</p>
+    <p class="preloader-tag">Web Design &amp; Development · Abuja</p>
+    <div class="preloader-bar" aria-hidden="true"><span></span></div>
+  </div>
+</div>
+<noscript><style>.preloader{display:none!important}</style></noscript>
+<script>
+(function(){
+  var p=document.getElementById('preloader');
+  if(!p)return;
+  var done=false;
+  document.documentElement.classList.add('preloading');
+  function hide(){
+    if(done)return;
+    done=true;
+    p.classList.add('done');
+    document.documentElement.classList.remove('preloading');
+    setTimeout(function(){if(p.parentNode)p.parentNode.removeChild(p);},420);
+  }
+  p.addEventListener('click',hide);
+  p.addEventListener('touchstart',hide,{passive:true});
+  document.addEventListener('keydown',hide);
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(hide,reduced?60:980);
+  setTimeout(hide,1750);
+})();
+</script>
 
 <header>
   <div class="wrap header-in">
@@ -948,19 +989,6 @@ footer h3::after{content:"";position:absolute;left:0;bottom:0;width:30px;height:
           <li><a href="#project-form">Start a Project</a></li>
         </ul>
       </nav>
-      <div class="footer-col footer-contact-col">
-        <h3>Contact</h3>
-        <ul class="footer-contact">
-          <li><a href="https://wa.me/2348137153961" target="_blank" rel="noopener"><span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3.2-6.9L21 4l-1 3.1c.6 1.4 1 3 1 4.9z"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.5-4.5 0-8.5-4-8.5-8.5 0-1.5 1-2.7 2.5-3l1 2.5z"/></svg></span><span><small>WhatsApp / Phone</small><strong>08137153961</strong></span></a></li>
-          <li><a href="mailto:daheeruabdull@gmail.com"><span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><span><small>Email</small><strong>daheeruabdull@gmail.com</strong></span></a></li>
-          <li><a href="#contact"><span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 4h-2.5A3.5 3.5 0 0 0 9 7.5V10H6.5v3.5H9V21h3.8v-7.5h2.7l.7-3.5h-3.4V7.8c0-.5.4-.8.9-.8H15z"/></svg></span><span><small>Facebook</small><strong>daheeru abdull</strong></span></a></li>
-          <li><a href="#contact"><span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span><small>Location</small><strong>Abuja, Nigeria</strong></span></a></li>
-        </ul>
-        <div class="footer-actions">
-          <a class="btn btn-wa" href="https://wa.me/2348137153961?text=Hello%20VectorDev%20Solutions%2C%20I%20need%20a%20website%20for%20my%20business." target="_blank" rel="noopener">Chat on WhatsApp</a>
-          <a class="btn btn-email" href="mailto:daheeruabdull@gmail.com">Send an Email</a>
-        </div>
-      </div>
     </div>
     <div class="footer-bottom">
       <span>© <span id="year">2026</span> VectorDev Solutions, Abuja, Nigeria.</span>
@@ -971,6 +999,12 @@ footer h3::after{content:"";position:absolute;left:0;bottom:0;width:30px;height:
 
 <script>
 (function(){
+  /* Preloader safety net: never leave the page covered or scroll-locked. */
+  setTimeout(function(){
+    document.documentElement.classList.remove('preloading');
+    var p=document.getElementById('preloader');
+    if(p&&p.parentNode)p.parentNode.removeChild(p);
+  },1800);
   var menuBtn=document.getElementById('menuBtn');
   var nav=document.getElementById('mainNav');
   menuBtn.addEventListener('click',function(){
