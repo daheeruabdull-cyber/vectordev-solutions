@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vectordev-solutions.onrender.com/sitemap.xml
+Sitemap: https://www.vectordevsolutions.com.ng/sitemap.xml
